@@ -1,0 +1,453 @@
+
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#24170e">
+<title>ਪ੍ਰਭਾਤ ਫੇਰੀ ਦਾ ਸੱਦਾ</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Gurmukhi:wght@400;500;600;700&display=swap');
+
+:root {
+  --gold: #b58a3b;
+  --cream: #fff9ec;
+  --ink: #33261b;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: #160f0b;
+  color: var(--ink);
+  font-family: 'Noto Serif Gurmukhi', serif;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100svh;
+  overflow: hidden;
+}
+
+.app {
+  position: relative;
+  width: min(100vw, 430px);
+  height: min(100svh, 900px);
+  min-height: 620px;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at 50% 12%,
+    #fffef5 0,
+    #f7edda 50%,
+    #e8d4ae 100%
+  );
+  box-shadow: 0 0 55px #0009;
+}
+
+.app:before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid #c3a15e;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.page {
+  position: absolute;
+  inset: 0;
+  padding: 42px 30px 65px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  opacity: 0;
+  transform: translateX(22px);
+  pointer-events: none;
+  transition: opacity .65s ease, transform .65s ease;
+  overflow-y: auto;
+}
+
+.page.active {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.eyebrow {
+  font-size: 15px;
+  color: #8d6b35;
+}
+
+.khanda {
+  font-size: 65px;
+  color: #98702b;
+  margin: 18px 0;
+}
+
+.headline {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #392719;
+  margin: 12px 0;
+}
+
+.sub {
+  font-size: 18px;
+  line-height: 1.9;
+  color: #59442e;
+}
+
+.open-btn, .nav-btn {
+  border: 1px solid #9c7639;
+  background: linear-gradient(135deg,#49301a,#8f682e);
+  color: #fff7e7;
+  border-radius: 999px;
+  padding: 13px 26px;
+  font: 600 17px 'Noto Serif Gurmukhi', serif;
+  cursor: pointer;
+  margin-top: 25px;
+}
+
+.guru-frame {
+  width: 220px;
+  height: 300px;
+  border: 2px solid #c4a25f;
+  border-radius: 115px 115px 18px 18px;
+  padding: 7px;
+  background: #fff8e9;
+  margin: 12px auto;
+  overflow: hidden;
+}
+
+.guru-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 105px 105px 12px 12px;
+}
+
+.rule {
+  width: 120px;
+  height: 1px;
+  background: #b18a45;
+  margin: 17px auto;
+}
+
+.copy {
+  font-size: 19px;
+  line-height: 1.9;
+  font-weight: 600;
+}
+
+.small {
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.gold { color: #8b6426; }
+
+.details {
+  font-size: 19px;
+  line-height: 2;
+  font-weight: 600;
+}
+
+.address {
+  font-size: 18px;
+  line-height: 1.9;
+  font-weight: 600;
+}
+
+.lotus {
+  font-size: 26px;
+  color: #a78346;
+  margin-top: 18px;
+}
+
+.nav {
+  position: absolute;
+  z-index: 4;
+  bottom: 18px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.nav-btn {
+  margin: 0;
+  padding: 9px 20px;
+  font-size: 14px;
+}
+
+.nav-btn:disabled { opacity: .35; }
+
+#petals {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  overflow: hidden;
+}
+
+.petal {
+  position: absolute;
+  top: -35px;
+  width: 12px;
+  height: 18px;
+  border-radius: 80% 10% 80% 10%;
+  background: linear-gradient(145deg,#fff1f3,#d68b9c);
+  opacity: .8;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translate3d(var(--drift),110vh,0) rotate(620deg);
+    opacity: .1;
+  }
+}
+
+@media(min-width:500px) {
+  .app {
+    border-radius: 22px;
+    height: min(92svh,900px);
+  }
+}
+</style>
+</head>
+
+<body>
+<main class="app">
+
+<div id="petals"></div>
+
+<!-- PAGE 1: OPENING -->
+<section class="page active" id="p0">
+  <div class="eyebrow">ੴ ਸਤਿਨਾਮ ਵਾਹਿਗੁਰੂ</div>
+  <div class="khanda">ੴ</div>
+  <div class="rule"></div>
+
+  <div class="headline">
+    ਪ੍ਰਭਾਤ ਫੇਰੀ<br>ਦਾ ਸੱਦਾ
+  </div>
+
+  <div class="sub">
+    ਸਮੂਹ ਚਾਵਲਾ ਪਰਿਵਾਰ ਵੱਲੋਂ<br>
+    ਆਪ ਜੀ ਨੂੰ ਪਿਆਰ ਸਹਿਤ ਸੱਦਾ
+  </div>
+
+  <button class="open-btn" id="open">
+    ਸੱਦਾ ਖੋਲ੍ਹੋ
+  </button>
+
+  <div class="small gold">
+    ਕਿਰਪਾ ਕਰਕੇ ਸੱਦਾ ਖੋਲ੍ਹਣ ਲਈ ਇੱਥੇ ਛੋਹੋ
+  </div>
+</section>
+
+<!-- PAGE 2: GURU JI -->
+<section class="page" id="p1">
+  <div class="eyebrow">ੴ ਸਤਿਨਾਮ ਵਾਹਿਗੁਰੂ</div>
+
+  <div class="guru-frame">
+    <img
+      src="guru-gobind-singh-original.jpeg"
+      alt="ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ"
+    >
+  </div>
+
+  <div class="copy gold">
+    ਵਾਹੁ ਵਾਹੁ ਗੋਬਿੰਦ ਸਿੰਘ<br>
+    ਆਪੇ ਗੁਰੁ ਚੇਲਾ ॥
+  </div>
+
+  <div class="rule"></div>
+
+  <div class="headline" style="font-size:25px">
+    ਸਮੂਹ ਚਾਵਲਾ ਪਰਿਵਾਰ ਵੱਲੋਂ
+  </div>
+
+  <div class="copy">
+    ਸ਼੍ਰੀ ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ ਦੇ<br>
+    ਗੁਰਪੁਰਬ ਦੇ ਉਪਲਕਸ਼ ਵਿੱਚ
+  </div>
+
+  <div class="lotus">❀ ❀ ❀</div>
+</section>
+
+<!-- PAGE 3: SAMAGAM -->
+<section class="page" id="p2">
+  <div class="eyebrow">ੴ ਸਤਿਨਾਮ ਵਾਹਿਗੁਰੂ</div>
+
+  <div class="headline">ਪ੍ਰਭਾਤ ਫੇਰੀ</div>
+  <div class="rule"></div>
+
+  <div class="copy">
+    ਦੇ ਸ਼ੁਭ ਅਵਸਰ ਤੇ<br>
+    <span class="gold">ਛੇਵਾਂ ਸਮਾਗਮ</span>
+  </div>
+
+  <div class="details">
+    ਮਿਤੀ 3 ਜਨਵਰੀ 2027<br>
+    ਦਿਨ ਐਤਵਾਰ<br>
+    ਸਵੇਰੇ 5:00 ਵਜੇ ਤੋਂ<br>
+    8:30 ਵਜੇ ਤੱਕ
+  </div>
+
+  <div class="copy small">
+    ਵਿਸ਼ੇਸ਼ ਦੀਵਾਨ ਸਜਾਏ ਜਾਣਗੇ
+  </div>
+
+  <div class="lotus">❀ ❀ ❀</div>
+</section>
+
+<!-- PAGE 4: PROGRAM -->
+<section class="page" id="p3">
+  <div class="eyebrow">ੴ ਸਤਿਨਾਮ ਵਾਹਿਗੁਰੂ</div>
+
+  <div class="headline">ਸਮਾਗਮ</div>
+  <div class="rule"></div>
+
+  <div class="copy small">
+    ਸ਼੍ਰੀ ਸੁਖਮਨੀ ਸਾਹਿਬ ਜੀ ਦੇ ਪਾਠ<br>
+    ਸਵੇਰੇ 5 ਵਜੇ ਤੋਂ 6 ਵਜੇ ਤੱਕ
+  </div>
+
+  <div class="rule"></div>
+
+  <div class="copy small">
+    ਭਾਈ ਸਾਹਿਬ ਭਾਈ ਹਰਮੀਤ ਸਿੰਘ ਜੀ<br>
+    ਅਖੰਡ ਕੀਰਤਨੀ ਜੱਥਾ<br>
+    6 ਵਜੇ ਤੋਂ 8:30 ਵਜੇ ਤੱਕ<br>
+    ਸੰਗਤਾਂ ਨੂੰ ਕੀਰਤਨ ਰਾਹੀਂ ਨਿਹਾਲ ਕਰਨਗੇ।
+  </div>
+
+  <div class="rule"></div>
+
+  <div class="copy small">
+    ਉਪਰੰਤ ਸਮਾਪਤੀ ਤੇ ਗੁਰੂ ਕਾ ਲੰਗਰ<br>
+    <span class="gold">ਅਤੁੱਟ ਵਰਤੇਗਾ।</span>
+  </div>
+
+  <div class="lotus">❀ ❀ ❀</div>
+</section>
+
+<!-- PAGE 5: ADDRESS -->
+<section class="page" id="p4">
+  <div class="eyebrow">ੴ ਸਤਿਨਾਮ ਵਾਹਿਗੁਰੂ</div>
+
+  <div class="headline">ਸਥਾਨ</div>
+  <div class="rule"></div>
+
+  <div class="address">
+    ਸੈਨਿਕ ਵਿਹਾਰ<br>
+    ਲੇਨ ਨੰਬਰ 7, ਮਕਾਨ ਨੰਬਰ 70<br>
+    ਚਾਵਲਾ ਨਿਵਾਸ<br>
+    ਢਿੱਲੋਂ ਰਿਜ਼ੋਰਟ ਦੇ ਪਿੱਛੇ
+  </div>
+
+  <div class="rule"></div>
+
+  <div class="copy gold">
+    ਭੋਗ ਦਾ ਸਮਾਂ
+  </div>
+
+  <div class="headline gold">
+    ਸਵੇਰੇ 8:30 ਵਜੇ
+  </div>
+
+  <div class="copy small">
+    ਸਮੂਹ ਚਾਵਲਾ ਪਰਿਵਾਰ
+  </div>
+
+  <div class="lotus">❀ ❀ ❀</div>
+</section>
+
+<!-- NAVIGATION -->
+<div class="nav" id="nav" hidden>
+  <button class="nav-btn" id="prev">ਪਿਛਲਾ</button>
+  <button class="nav-btn" id="next">ਅਗਲਾ</button>
+</div>
+
+<!-- SHABAD AUDIO -->
+<audio id="shabad" src="shabad.mp3" preload="auto" loop></audio>
+
+</main>
+
+<script>
+const pages = [...document.querySelectorAll('.page')];
+const nav = document.getElementById('nav');
+let current = 0;
+let petalTimer = null;
+
+function show(n) {
+  current = Math.max(0, Math.min(pages.length - 1, n));
+
+  pages.forEach((p, i) => {
+    p.classList.toggle('active', i === current);
+    if (i === current) p.scrollTop = 0;
+  });
+
+  document.getElementById('prev').disabled = current === 0;
+  document.getElementById('next').disabled =
+    current === pages.length - 1;
+}
+
+function petals() {
+  const host = document.getElementById('petals');
+
+  if (petalTimer) return;
+
+  petalTimer = setInterval(() => {
+    const el = document.createElement('i');
+    el.className = 'petal';
+
+    el.style.left = Math.random() * 100 + '%';
+    el.style.setProperty(
+      '--drift',
+      (Math.random() * 160 - 80) + 'px'
+    );
+
+    el.style.animationDuration =
+      (7 + Math.random() * 8) + 's';
+
+    host.appendChild(el);
+
+    setTimeout(() => el.remove(), 16000);
+  }, 360);
+}
+
+document.getElementById('open').addEventListener('click', () => {
+  show(1);
+  nav.hidden = false;
+  petals();
+
+  const audio = document.getElementById('shabad');
+  audio.play().catch(() => {
+    console.log('Audio playback could not start.');
+  });
+});
+
+document.getElementById('prev').addEventListener('click', () => {
+  show(current - 1);
+});
+
+document.getElementById('next').addEventListener('click', () => {
+  show(current + 1);
+});
+
+show(0);
+</script>
+
+</body>
+</html>
