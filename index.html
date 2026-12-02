@@ -395,6 +395,12 @@ button {
   padding: 0 15px;
 }
 
+/* IMPORTANT: HIDE NAVIGATION BEFORE OPENING */
+
+.nav[hidden] {
+  display: none !important;
+}
+
 .page-count {
   color: #a45b77;
   font-size: 13px;
@@ -530,7 +536,6 @@ button {
 <div class="footer-flower">❀</div>
 <div class="footer-flower right">❀</div>
 
-
 <!-- PAGE 1: OPENING -->
 
 <section class="page active" id="p0">
@@ -569,7 +574,6 @@ button {
 
 </section>
 
-
 <!-- PAGE 2: GURU JI -->
 
 <section class="page" id="p1">
@@ -601,7 +605,6 @@ button {
   <div class="lotus">❀ ❀ ❀</div>
 
 </section>
-
 
 <!-- PAGE 3: SAMAGAM -->
 
@@ -637,7 +640,6 @@ button {
   <div class="lotus">❀ ❀ ❀</div>
 
 </section>
-
 
 <!-- PAGE 4: PROGRAM -->
 
@@ -675,7 +677,6 @@ button {
   <div class="lotus">❀ ❀ ❀</div>
 
 </section>
-
 
 <!-- PAGE 5: ADDRESS AND FINAL FATEH -->
 
@@ -734,7 +735,6 @@ button {
 
 </section>
 
-
 <!-- NAVIGATION -->
 
 <div class="nav" id="nav" hidden>
@@ -755,7 +755,6 @@ button {
 
 </div>
 
-
 <!-- SHABAD AUDIO -->
 
 <audio
@@ -775,7 +774,6 @@ button {
 
 </main>
 
-
 <script>
 
 const pages = [...document.querySelectorAll('.page')];
@@ -787,7 +785,6 @@ const audioToggle = document.getElementById('audioToggle');
 
 let current = 0;
 let petalTimer = null;
-
 
 // PAGE NAVIGATION
 
@@ -814,7 +811,6 @@ function show(n) {
     (current + 1) + ' / ' + pages.length;
 
 }
-
 
 // FALLING PETALS
 
@@ -856,7 +852,6 @@ function petals() {
 
 }
 
-
 // AUDIO
 
 function updateAudioButton() {
@@ -883,7 +878,6 @@ async function startAudio() {
 
 }
 
-
 // OPEN INVITATION
 
 document.getElementById('open').addEventListener('click', () => {
@@ -900,7 +894,6 @@ document.getElementById('open').addEventListener('click', () => {
 
 });
 
-
 // NEXT
 
 document.getElementById('next').addEventListener('click', () => {
@@ -909,7 +902,6 @@ document.getElementById('next').addEventListener('click', () => {
 
 });
 
-
 // PREVIOUS
 
 document.getElementById('prev').addEventListener('click', () => {
@@ -917,7 +909,6 @@ document.getElementById('prev').addEventListener('click', () => {
   show(current - 1);
 
 });
-
 
 // PLAY / PAUSE
 
@@ -945,7 +936,6 @@ audio.addEventListener('error', () => {
   console.log('Please check the audio file name.');
 });
 
-
 // INITIAL PAGE
 
 show(0);
@@ -954,3 +944,4 @@ show(0);
 
 </body>
 </html>
+
