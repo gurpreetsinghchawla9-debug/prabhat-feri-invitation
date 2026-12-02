@@ -1,0 +1,956 @@
+
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f4">
+
+<title>ਪ੍ਰਭਾਤ ਫੇਰੀ ਦਾ ਸੱਦਾ</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Gurmukhi:ital@0;1&family=Noto+Serif+Gurmukhi:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink: #d97898;
+  --deep: #a94468;
+  --rose: #f3b6c8;
+  --light: #fff4f6;
+  --white: #fffdfd;
+  --gold: #bd9660;
+  --ink: #573444;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
+  font-family: 'Noto Serif Gurmukhi', serif;
+  background: #f9dce5;
+  color: var(--ink);
+}
+
+body {
+  min-height: 100svh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.app {
+  position: relative;
+  width: min(100%, 460px);
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 0%, #ffffff 0%, transparent 55%),
+    linear-gradient(155deg, #fff9fa, #ffe9ef 55%, #f9dce6);
+  box-shadow: 0 0 55px #9c49602a;
+}
+
+.app::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid #d9a5b3;
+  border-radius: 25px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.app::after {
+  content: "❀";
+  position: absolute;
+  top: 18px;
+  left: 25px;
+  font-size: 30px;
+  color: #d78da5;
+  opacity: .7;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* FLOWERS */
+
+#petals {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.petal {
+  position: absolute;
+  top: -30px;
+  width: 13px;
+  height: 19px;
+  border-radius: 80% 10% 80% 10%;
+  background: linear-gradient(145deg, #fff, #e88fa9);
+  box-shadow: 0 2px 7px #c65d7d30;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translate3d(var(--drift), 110vh, 0) rotate(650deg);
+    opacity: 0;
+  }
+}
+
+.sparkle {
+  position: absolute;
+  color: #d49c65;
+  font-size: 17px;
+  animation: sparkle 2.5s infinite ease-in-out;
+  pointer-events: none;
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    opacity: .3;
+    transform: scale(.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
+/* PAGES */
+
+.page {
+  position: absolute;
+  inset: 0;
+  padding: 48px 27px 115px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow-y: auto;
+  scrollbar-width: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px) scale(.985);
+  transition:
+    opacity .65s ease,
+    transform .65s ease,
+    visibility .65s;
+  z-index: 1;
+}
+
+.page::-webkit-scrollbar {
+  display: none;
+}
+
+.page.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  z-index: 2;
+}
+
+.eyebrow {
+  color: var(--deep);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.top-flower {
+  color: #d6819b;
+  font-size: 28px;
+  margin: 9px 0;
+}
+
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 80%;
+  color: var(--gold);
+  margin: 15px auto;
+}
+
+.ornament::before,
+.ornament::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, #c99b65);
+}
+
+.ornament::after {
+  background: linear-gradient(90deg, #c99b65, transparent);
+}
+
+.ornament span {
+  font-size: 23px;
+}
+
+.headline {
+  color: #9d4565;
+  font-size: 31px;
+  font-weight: 700;
+  line-height: 1.65;
+  margin: 8px 0;
+  text-shadow: 0 2px 12px #d888a126;
+}
+
+.sub {
+  color: #765064;
+  font-size: 18px;
+  line-height: 2;
+}
+
+.small {
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.copy {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.95;
+  color: #634255;
+}
+
+.gold {
+  color: #a7773e;
+}
+
+.pink {
+  color: var(--deep);
+}
+
+/* OPEN BUTTON */
+
+.open-btn {
+  border: 1px solid #e8a6b9;
+  background: linear-gradient(135deg, #d97898, #a94468);
+  color: white;
+  padding: 14px 36px;
+  border-radius: 50px;
+  font-size: 19px;
+  font-weight: 700;
+  box-shadow: 0 8px 22px #a944683d;
+  margin: 24px 0 13px;
+  transition: transform .25s;
+}
+
+.open-btn:active {
+  transform: scale(.96);
+}
+
+.open-icon {
+  display: block;
+  font-size: 26px;
+  margin-bottom: 4px;
+}
+
+.open-note {
+  color: #a46e83;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* GURU JI PHOTO */
+
+.guru-frame {
+  position: relative;
+  width: min(225px, 66vw);
+  height: 290px;
+  padding: 8px;
+  border-radius: 125px 125px 24px 24px;
+  background: linear-gradient(145deg, #fff, #f2c4d0, #d5ac79);
+  border: 2px solid #d9a5b2;
+  box-shadow: 0 12px 30px #b05c7828;
+  margin: 12px auto 18px;
+}
+
+.guru-frame::before {
+  content: "✿";
+  position: absolute;
+  top: -17px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #bc7c91;
+  font-size: 27px;
+  z-index: 2;
+}
+
+.guru-frame img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  border-radius: 115px 115px 17px 17px;
+  background: #fff7f8;
+}
+
+.rule {
+  width: 110px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d39b68, transparent);
+  margin: 17px auto;
+}
+
+.details {
+  color: #654154;
+  font-size: 19px;
+  line-height: 2.05;
+  font-weight: 600;
+  margin: 10px 0;
+}
+
+.address {
+  font-size: 18px;
+  line-height: 2.1;
+  font-weight: 600;
+  color: #624052;
+}
+
+.lotus {
+  font-size: 26px;
+  color: #cf829a;
+  margin: 14px 0;
+  letter-spacing: 9px;
+}
+
+.badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #fff, #ffe7ee);
+  color: #a34c6b;
+  border: 1px solid #edc1ce;
+  padding: 9px 22px;
+  border-radius: 50px;
+  font-size: 17px;
+  margin: 8px 0;
+  box-shadow: 0 4px 14px #bc66801c;
+}
+
+/* FINAL FATEH */
+
+.final-fateh {
+  width: 100%;
+  margin-top: 25px;
+  padding: 18px 5px 12px;
+  text-align: center;
+  background: linear-gradient(180deg, #fff7f9, #ffeaf0);
+  border: 1px solid #e8c0cc;
+  border-radius: 22px;
+  box-shadow: 0 7px 22px #b65d7820;
+}
+
+.fateh-flower {
+  color: #bd9660;
+  font-size: 25px;
+  margin: 12px;
+}
+
+.fateh-text {
+  font-family: 'Tiro Gurmukhi', serif;
+  color: #a94468;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 2.2;
+  text-shadow: 0 2px 10px #d9789820;
+}
+
+.fateh-text.second {
+  font-size: 25px;
+  font-style: italic;
+  color: #923e61;
+}
+
+/* NAVIGATION */
+
+.nav {
+  position: absolute;
+  z-index: 8;
+  bottom: 18px;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  padding: 0 15px;
+}
+
+.page-count {
+  color: #a45b77;
+  font-size: 13px;
+}
+
+.nav-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.nav-btn {
+  min-width: 110px;
+  border: 1px solid #dfa4b5;
+  background: #fffafa;
+  color: #a44d6c;
+  padding: 9px 20px;
+  border-radius: 40px;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px #9d456518;
+}
+
+.nav-btn.primary {
+  background: linear-gradient(135deg, #d97898, #a94468);
+  color: white;
+  border-color: transparent;
+}
+
+.nav-btn:disabled {
+  opacity: .35;
+}
+
+/* AUDIO */
+
+.audio-player {
+  position: absolute;
+  z-index: 9;
+  top: 22px;
+  right: 25px;
+  display: none;
+}
+
+.audio-player button {
+  border: 1px solid #e4aabb;
+  background: #fffafc;
+  color: #a94468;
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  font-size: 18px;
+  box-shadow: 0 4px 15px #a9446820;
+}
+
+.footer-flower {
+  position: absolute;
+  bottom: 83px;
+  left: 20px;
+  font-size: 28px;
+  color: #d88da6;
+  opacity: .65;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.footer-flower.right {
+  left: auto;
+  right: 20px;
+}
+
+/* RESPONSIVE */
+
+@media(min-width: 500px) {
+  .app {
+    height: min(94svh, 920px);
+    border-radius: 28px;
+  }
+}
+
+@media(max-height: 720px) {
+  .page {
+    padding-top: 42px;
+    padding-bottom: 105px;
+  }
+
+  .guru-frame {
+    height: 235px;
+    width: 180px;
+  }
+
+  .headline {
+    font-size: 27px;
+  }
+
+  .copy, .details {
+    font-size: 17px;
+  }
+
+  .sub {
+    font-size: 16px;
+  }
+
+  .fateh-text {
+    font-size: 19px;
+  }
+
+  .fateh-text.second {
+    font-size: 22px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="app">
+
+<div id="petals"></div>
+
+<div class="sparkle" style="top:13%;left:12%">✧</div>
+<div class="sparkle" style="top:24%;right:12%;animation-delay:.8s">✦</div>
+<div class="sparkle" style="bottom:24%;left:13%;animation-delay:1.2s">✧</div>
+<div class="sparkle" style="bottom:18%;right:13%;animation-delay:.5s">✦</div>
+
+<div class="footer-flower">❀</div>
+<div class="footer-flower right">❀</div>
+
+
+<!-- PAGE 1: OPENING -->
+
+<section class="page active" id="p0">
+
+  <div class="eyebrow">ੴ ਸਤਿਨਾਮ ਵਾਹਿਗੁਰੂ</div>
+
+  <div class="top-flower">❀ ✿ ❀</div>
+
+  <div class="badge">ਚਾਵਲਾ ਪਰਿਵਾਰ ਵੱਲੋਂ</div>
+
+  <div class="ornament"><span>✧</span></div>
+
+  <div class="headline">
+    ਪ੍ਰਭਾਤ ਫੇਰੀ<br>
+    ਦਾ ਸੱਦਾ
+  </div>
+
+  <div class="sub">
+    ਸਮੂਹ ਚਾਵਲਾ ਪਰਿਵਾਰ ਵੱਲੋਂ<br>
+    ਆਪ ਜੀ ਨੂੰ ਪਿਆਰ ਸਹਿਤ ਸੱਦਾ
+  </div>
+
+  <div class="ornament"><span>❀</span></div>
+
+  <button class="open-btn" id="open">
+    <span class="open-icon">💌</span>
+    ਸੱਦਾ ਖੋਲ੍ਹੋ
+  </button>
+
+  <div class="open-note">
+    ਗੁਰੂ ਸਾਹਿਬ ਦੀਆਂ ਖੁਸ਼ੀਆਂ ਪ੍ਰਾਪਤ ਕਰਨ ਲਈ<br>
+    ਇੱਥੇ ਛੋਹੋ
+  </div>
+
+  <div class="lotus">❀ ❀ ❀</div>
+
+</section>
+
+
+<!-- PAGE 2: GURU JI -->
+
+<section class="page" id="p1">
+
+  <div class="eyebrow">ੴ ਸਤਿਨਾਮ ਵਾਹਿਗੁਰੂ</div>
+
+  <div class="top-flower">❀</div>
+
+  <div class="guru-frame">
+    <img src="Babaji.JPG" alt="ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ">
+  </div>
+
+  <div class="copy gold">
+    ਵਾਹੁ ਵਾਹੁ ਗੋਬਿੰਦ ਸਿੰਘ<br>
+    ਆਪੇ ਗੁਰੁ ਚੇਲਾ ॥
+  </div>
+
+  <div class="ornament"><span>✧</span></div>
+
+  <div class="headline" style="font-size:25px">
+    ਸਮੂਹ ਚਾਵਲਾ ਪਰਿਵਾਰ ਵੱਲੋਂ
+  </div>
+
+  <div class="copy">
+    ਸ਼੍ਰੀ ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ ਦੇ<br>
+    ਗੁਰਪੁਰਬ ਦੇ ਉਪਲਕਸ਼ ਵਿੱਚ
+  </div>
+
+  <div class="lotus">❀ ❀ ❀</div>
+
+</section>
+
+
+<!-- PAGE 3: SAMAGAM -->
+
+<section class="page" id="p2">
+
+  <div class="eyebrow">ੴ ਸਤਿਨਾਮ ਵਾਹਿਗੁਰੂ</div>
+
+  <div class="top-flower">✿ ❀ ✿</div>
+
+  <div class="headline">ਪ੍ਰਭਾਤ ਫੇਰੀ</div>
+
+  <div class="ornament"><span>✧</span></div>
+
+  <div class="copy">
+    ਦੇ ਸ਼ੁਭ ਅਵਸਰ ਤੇ
+  </div>
+
+  <div class="badge">ਛੇਵਾਂ ਸਮਾਗਮ</div>
+
+  <div class="details">
+    ਮਿਤੀ 3 ਜਨਵਰੀ 2027<br>
+    ਦਿਨ ਐਤਵਾਰ<br>
+    ਸਵੇਰੇ 5:00 ਵਜੇ ਤੋਂ<br>
+    8:30 ਵਜੇ ਤੱਕ
+  </div>
+
+  <div class="rule"></div>
+
+  <div class="copy small">
+    ਵਿਸ਼ੇਸ਼ ਦੀਵਾਨ ਸਜਾਏ ਜਾਣਗੇ
+  </div>
+
+  <div class="lotus">❀ ❀ ❀</div>
+
+</section>
+
+
+<!-- PAGE 4: PROGRAM -->
+
+<section class="page" id="p3">
+
+  <div class="eyebrow">ੴ ਸਤਿਨਾਮ ਵਾਹਿਗੁਰੂ</div>
+
+  <div class="top-flower">❀ ✿ ❀</div>
+
+  <div class="headline">ਸਮਾਗਮ</div>
+
+  <div class="ornament"><span>✧</span></div>
+
+  <div class="copy small">
+    ਸ਼੍ਰੀ ਸੁਖਮਨੀ ਸਾਹਿਬ ਜੀ ਦੇ ਪਾਠ<br>
+    ਸਵੇਰੇ 5 ਵਜੇ ਤੋਂ 6 ਵਜੇ ਤੱਕ
+  </div>
+
+  <div class="rule"></div>
+
+  <div class="copy small">
+    ਭਾਈ ਸਾਹਿਬ ਭਾਈ ਹਰਮੀਤ ਸਿੰਘ ਜੀ<br>
+    ਅਖੰਡ ਕੀਰਤਨੀ ਜੱਥਾ<br>
+    6 ਵਜੇ ਤੋਂ 8:30 ਵਜੇ ਤੱਕ<br>
+    ਸੰਗਤਾਂ ਨੂੰ ਕੀਰਤਨ ਰਾਹੀਂ ਨਿਹਾਲ ਕਰਨਗੇ।
+  </div>
+
+  <div class="rule"></div>
+
+  <div class="copy small">
+    ਉਪਰੰਤ ਸਮਾਪਤੀ ਤੇ ਗੁਰੂ ਕਾ ਲੰਗਰ<br>
+    <span class="gold">ਅਤੁੱਟ ਵਰਤੇਗਾ।</span>
+  </div>
+
+  <div class="lotus">❀ ❀ ❀</div>
+
+</section>
+
+
+<!-- PAGE 5: ADDRESS AND FINAL FATEH -->
+
+<section class="page" id="p4">
+
+  <div class="eyebrow">ੴ ਸਤਿਨਾਮ ਵਾਹਿਗੁਰੂ</div>
+
+  <div class="top-flower">❀ ✿ ❀</div>
+
+  <div class="headline">ਸਥਾਨ</div>
+
+  <div class="ornament"><span>✧</span></div>
+
+  <div class="address">
+    ਸੈਨਿਕ ਵਿਹਾਰ<br>
+    ਲੇਨ ਨੰਬਰ 7, ਮਕਾਨ ਨੰਬਰ 70<br>
+    ਚਾਵਲਾ ਨਿਵਾਸ<br>
+    ਢਿੱਲੋਂ ਰਿਜ਼ੋਰਟ ਦੇ ਪਿੱਛੇ
+  </div>
+
+  <div class="rule"></div>
+
+  <div class="copy gold">ਭੋਗ ਦਾ ਸਮਾਂ</div>
+
+  <div class="headline gold">
+    ਸਵੇਰੇ 8:30 ਵਜੇ
+  </div>
+
+  <div class="badge">ਸਮੂਹ ਚਾਵਲਾ ਪਰਿਵਾਰ</div>
+
+  <div class="lotus">❀ ❀ ❀</div>
+
+  <div class="copy small">
+    ਆਪ ਜੀ ਦੀ ਹਾਜ਼ਰੀ ਸਾਡੇ ਲਈ ਸੁਭਾਗ ਹੋਵੇਗੀ।
+  </div>
+
+  <!-- WAHEGURU JI KI FATEH -->
+
+  <div class="final-fateh">
+
+    <div class="rule"></div>
+
+    <div class="fateh-flower">❀ ✧ ❀</div>
+
+    <div class="fateh-text">
+      ਵਾਹਿਗੁਰੂ ਜੀ ਕਾ ਖਾਲਸਾ ॥
+    </div>
+
+    <div class="fateh-text second">
+      ਵਾਹਿਗੁਰੂ ਜੀ ਕੀ ਫਤਹਿ ॥
+    </div>
+
+    <div class="fateh-flower">❀ ✧ ❀</div>
+
+  </div>
+
+</section>
+
+
+<!-- NAVIGATION -->
+
+<div class="nav" id="nav" hidden>
+
+  <div class="page-count" id="pageCount">1 / 5</div>
+
+  <div class="nav-buttons">
+
+    <button class="nav-btn" id="prev">
+      ਪਿਛਲਾ
+    </button>
+
+    <button class="nav-btn primary" id="next">
+      ਅਗਲਾ →
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- SHABAD AUDIO -->
+
+<audio
+  id="shabad"
+  src="Waheguru Waheguru.mp3"
+  preload="auto"
+  loop>
+</audio>
+
+<div class="audio-player" id="audioPlayer">
+
+  <button id="audioToggle" aria-label="Play or pause shabad">
+    ♫
+  </button>
+
+</div>
+
+</main>
+
+
+<script>
+
+const pages = [...document.querySelectorAll('.page')];
+
+const nav = document.getElementById('nav');
+const audio = document.getElementById('shabad');
+const audioPlayer = document.getElementById('audioPlayer');
+const audioToggle = document.getElementById('audioToggle');
+
+let current = 0;
+let petalTimer = null;
+
+
+// PAGE NAVIGATION
+
+function show(n) {
+
+  current = Math.max(0, Math.min(pages.length - 1, n));
+
+  pages.forEach((page, i) => {
+
+    page.classList.toggle('active', i === current);
+
+    if (i === current) {
+      page.scrollTop = 0;
+    }
+
+  });
+
+  document.getElementById('prev').disabled = current === 0;
+
+  document.getElementById('next').disabled =
+    current === pages.length - 1;
+
+  document.getElementById('pageCount').textContent =
+    (current + 1) + ' / ' + pages.length;
+
+}
+
+
+// FALLING PETALS
+
+function petals() {
+
+  const host = document.getElementById('petals');
+
+  if (petalTimer) return;
+
+  petalTimer = setInterval(() => {
+
+    const el = document.createElement('i');
+
+    el.className = 'petal';
+
+    el.style.left = Math.random() * 100 + '%';
+
+    el.style.setProperty(
+      '--drift',
+      (Math.random() * 150 - 75) + 'px'
+    );
+
+    el.style.animationDuration =
+      (7 + Math.random() * 7) + 's';
+
+    el.style.opacity = .4 + Math.random() * .5;
+
+    const size = 9 + Math.random() * 9;
+
+    el.style.width = size + 'px';
+
+    el.style.height = (size * 1.45) + 'px';
+
+    host.appendChild(el);
+
+    setTimeout(() => el.remove(), 15000);
+
+  }, 420);
+
+}
+
+
+// AUDIO
+
+function updateAudioButton() {
+
+  audioToggle.textContent = audio.paused ? '♫' : 'Ⅱ';
+
+}
+
+async function startAudio() {
+
+  try {
+
+    await audio.play();
+
+    updateAudioButton();
+
+  } catch (error) {
+
+    updateAudioButton();
+
+    console.log('Audio playback could not start.');
+
+  }
+
+}
+
+
+// OPEN INVITATION
+
+document.getElementById('open').addEventListener('click', () => {
+
+  show(1);
+
+  nav.hidden = false;
+
+  audioPlayer.style.display = 'block';
+
+  petals();
+
+  startAudio();
+
+});
+
+
+// NEXT
+
+document.getElementById('next').addEventListener('click', () => {
+
+  show(current + 1);
+
+});
+
+
+// PREVIOUS
+
+document.getElementById('prev').addEventListener('click', () => {
+
+  show(current - 1);
+
+});
+
+
+// PLAY / PAUSE
+
+audioToggle.addEventListener('click', async () => {
+
+  if (audio.paused) {
+
+    await startAudio();
+
+  } else {
+
+    audio.pause();
+
+    updateAudioButton();
+
+  }
+
+});
+
+audio.addEventListener('play', updateAudioButton);
+
+audio.addEventListener('pause', updateAudioButton);
+
+audio.addEventListener('error', () => {
+  console.log('Please check the audio file name.');
+});
+
+
+// INITIAL PAGE
+
+show(0);
+
+</script>
+
+</body>
+</html>
